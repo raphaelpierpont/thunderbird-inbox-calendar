@@ -1,0 +1,58 @@
+INBOX CALENDAR 1.2.0
+
+Requires Thunderbird 140 or newer.
+
+INSTALL
+1. Save inbox-calendar-1.2.0.xpi to your computer.
+2. In Thunderbird, open the menu > Add-ons and Themes > Extensions.
+3. Click the gear menu > Install Add-on From File.
+4. Select inbox-calendar-1.2.0.xpi and accept the requested permissions.
+5. Click Inbox Calendar in the left Spaces toolbar. You can also add its
+   button to the main toolbar using Customize if it is not already visible.
+
+USE
+See UPDATE-1.2.txt for newest-first scanning and day detail navigation.
+Switch between Month and Week. Choose All inboxes or an individual folder.
+Use arrows or Today to navigate. Search matches sender and subject in the
+selected folders. Unread only filters the displayed messages. Click mail to
+open it in a Thunderbird message tab. Click a date or '+ more' for the full
+list for that day. Refresh mail reloads folders and message headers.
+
+DATES AND PERFORMANCE
+The calendar uses the first valid Received header timestamp, representing
+the latest recorded delivery hop, displayed in your computer's local time
+zone. This is not necessarily the precise time your provider first accepted
+the message or the time Thunderbird downloaded it. If Received headers
+are absent/unreadable, the sender's Date is used and marked with a dagger.
+
+The first load scans all messages in the selected folder(s), including old
+messages, so delayed mail is placed on its arrival day. Large inboxes can
+take time; older Thunderbird versions may need to fetch full message MIME
+data to access headers. Dates are cached in memory until the tab is closed
+or Refresh mail is clicked. Live message events trigger a refreshed scan.
+The calendar shows messages currently in selected folders. Archived mail
+is visible when its archive folder is selected.
+
+PRIVACY AND PERMISSIONS
+See UPDATE-1.1.txt for the new native account-color bridge and Thunderbird's
+full-access permission prompt, plus the compose/update/move permissions.
+No analytics, external scripts, cloud service or external network requests
+are added by this extension. Thunderbird may fetch mail from your existing
+mail servers through its normal APIs. accountsRead lists folders;
+messagesRead reads headers and opens mail; storage saves view preferences.
+Email content is not persisted by this add-on. Opening mail may mark it read
+according to Thunderbird's normal settings. The extension does not send,
+permanently delete mail. Right-click actions can modify read/star state, archive
+mail or move it to Trash, and reply/forward opens a compose window.
+
+VALIDATION
+Automated calendar/date and mocked mail API tests passed, including paging,
+fallbacks, cancellation, and timezone handling. Browser UI tests cover
+month/week grids, opening messages, overflow lists, filters and navigation.
+These use synthetic messages. Actual Thunderbird installation and live
+mail integration have not been tested in this environment.
+
+SOURCE
+The inbox-calendar folder contains the complete, dependency-free source.
+The XPI is a ZIP archive of that folder's contents with manifest.json at
+its root. To uninstall, use Thunderbird's Extensions page > Remove.

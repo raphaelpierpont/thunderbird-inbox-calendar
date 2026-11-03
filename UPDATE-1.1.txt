@@ -1,0 +1,39 @@
+Inbox Calendar 1.1.0
+
+Install inbox-calendar-1.1.0.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File. It updates the existing
+Inbox Calendar extension (same add-on ID). Reopen its calendar tab afterward.
+
+NEW
+- Message borders and background tints follow Thunderbird account colors.
+  The account legend identifies each color. Use Refresh mail after changing
+  colors in Thunderbird's Account Settings.
+- Messages appear progressively while headers are scanned. You can navigate,
+  search, open messages and use their menus before the scan completes.
+- Pause scan / Resume scan temporarily suspends further reads. A few already
+  running reads may finish. Stop scan keeps the partial results. Refresh mail
+  starts over. Switching folders cancels the previous scan.
+- Right-click a message (or use Shift+F10): open in tab/window, reply, reply all,
+  forward, mark read/unread, star/unstar, archive, move to Trash. Menus also work
+  inside the full-day list. Arrow keys, Home/End and Escape control the menu.
+  Reply/forward opens a compose window and never sends automatically.
+  Move to Trash uses the same account's Trash folder and never permanently
+  deletes messages. It is unavailable if no Trash folder exists or the message
+  is already in Trash. Archive follows Thunderbird's archive settings.
+
+PERMISSION CHANGE
+Reading Thunderbird's existing account colors requires a small Experiment API,
+since the standard accounts API does not expose those colors. Thunderbird
+therefore displays its broad 'full, unrestricted access to Thunderbird, and
+your computer' permission prompt. The included bridge is read-only: it returns
+only account IDs and configured colors. Mail actions use standard mail APIs.
+The source is included in the inbox-calendar folder and prepared GitHub repo.
+
+The extension also requests compose, messagesUpdate and messagesMove for the
+new actions, in addition to the original account/message read and storage
+permissions. No send permission, cloud service or analytics is added.
+
+Tests use synthetic mail, mocked Thunderbird APIs and mocked native color
+storage. The native bridge and live mailbox actions still need verification
+in Thunderbird. If account colors cannot be read, a visible notice explains
+the blue fallback. The initial scan may take time on large mailboxes.

@@ -1,0 +1,32 @@
+Inbox Calendar 1.2.0
+
+Install inbox-calendar-1.2.0.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File. Reopen the calendar tab.
+This updates the existing extension and preserves its saved preferences.
+
+NEWEST-FIRST SCANNING
+Scans now prioritize newest mail across all selected inboxes, including mail
+on later message pages. First, lightweight message summaries are indexed.
+Then Thunderbird's stored received dates determine the scan order, newest
+to oldest, falling back to the sender's date when a received date is absent.
+The detailed header scan still determines the date shown in the calendar.
+Four header reads can run at once, so individual results may finish in a
+different order within that small group. Results still populate progressively.
+
+If stored received dates cannot be read, a visible notice explains the
+fallback to newest sender dates first. The preparation stage reports its
+indexed message count. Pause, Resume and Stop also work during preparation.
+The new read-only index bridge uses the same Experiment permission as 1.1.
+
+DAY DETAIL NAVIGATION
+The expanded day view now has Previous day, Today and Next day buttons.
+They work across month/year boundaries, retain the current filters and
+update the underlying calendar to the selected day. Empty days show a
+message count of zero. Counts update as scanning continues.
+
+VERIFICATION
+14 automated tests pass, including cross-account/page scan order and the
+read-only stored-date bridge. Browser tests with synthetic mail also cover
+detail navigation across leap day/month boundaries, empty days, account
+colors, progressive scanning, pause/resume, and right-click actions.
+Live Thunderbird integration has not been verified in this environment.
