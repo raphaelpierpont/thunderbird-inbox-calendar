@@ -1,0 +1,36 @@
+Inbox Calendar 1.5.0
+
+THEMES
+Use the Theme selector above the filters: System, Light, Dark, High contrast,
+or Dracula. The choice is saved. Today now has a full-cell background and
+border highlight in every theme.
+
+OPENING MAIL
+Message buttons stay stable while the pointer is pressed, avoiding clicks
+lost when progressive scans rebuild the calendar. Opening is independent of
+other busy mail actions, requests an active tab, and retries using the stable
+Message-ID when the current transient message ID fails. Server fetch time
+can still affect how quickly Thunderbird displays message content.
+
+MULTIPLE SELECTION
+Select messages with the checkbox beside each message, or Ctrl-click a mail
+card. Select loaded in view includes loaded matching mail for the displayed
+period (or the current day inside day details), including overflow messages.
+Use Mark read, Mark unread, Star, Unstar, Archive, or Move to Trash on the
+bulk toolbar. Selections can span days; its count includes all selected mail.
+Bulk toolbars are available in both the main grid and day-details window.
+Clear removes the selection. Selecting a new mail source or Refresh clears
+the selection. Themes persist, but message selections are not stored.
+
+Bulk read/unread and star/unstar set an explicit state rather than toggling
+each message. Trash uses each message's own account Trash folder. Successful
+messages are deselected; failed ones stay selected with an error notice.
+Calendar events are not included in bulk mail selection.
+
+INSTALL
+Extensions > gear menu > Install Add-on From File > inbox-calendar-1.5.0.xpi.
+Close and reopen the Inbox Calendar tab after updating. No new permissions.
+
+24 automated tests and browser checks passed using synthetic mail/events.
+Live Thunderbird message opening and calendar editor integration remain
+unverified in this environment.

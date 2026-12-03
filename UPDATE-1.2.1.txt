@@ -1,0 +1,16 @@
+Inbox Calendar 1.2.1
+
+- The day-details window closes when you click outside it.
+- Its title, Previous day / Today / Next day controls, and close button now
+  share one compact header. Previous/next use labeled arrow buttons.
+- Clicking inside the window or dragging from inside to outside keeps it open.
+- The compact header adapts to narrow windows.
+
+Install inbox-calendar-1.2.1.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File, then reopen the calendar.
+This updates the same add-on. No permissions were added.
+
+Verified with synthetic mail in browser checks, including outside dismissal,
+inside clicks, drag behavior, desktop/narrow layout, navigation, and existing
+calendar, scan, and right-click menu behavior. Live Thunderbird integration
+has not been verified in this environment.

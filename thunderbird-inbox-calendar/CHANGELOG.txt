@@ -1,0 +1,256 @@
+Inbox Calendar 1.5.0
+
+THEMES
+Use the Theme selector above the filters: System, Light, Dark, High contrast,
+or Dracula. The choice is saved. Today now has a full-cell background and
+border highlight in every theme.
+
+OPENING MAIL
+Message buttons stay stable while the pointer is pressed, avoiding clicks
+lost when progressive scans rebuild the calendar. Opening is independent of
+other busy mail actions, requests an active tab, and retries using the stable
+Message-ID when the current transient message ID fails. Server fetch time
+can still affect how quickly Thunderbird displays message content.
+
+MULTIPLE SELECTION
+Select messages with the checkbox beside each message, or Ctrl-click a mail
+card. Select loaded in view includes loaded matching mail for the displayed
+period (or the current day inside day details), including overflow messages.
+Use Mark read, Mark unread, Star, Unstar, Archive, or Move to Trash on the
+bulk toolbar. Selections can span days; its count includes all selected mail.
+Bulk toolbars are available in both the main grid and day-details window.
+Clear removes the selection. Selecting a new mail source or Refresh clears
+the selection. Themes persist, but message selections are not stored.
+
+Bulk read/unread and star/unstar set an explicit state rather than toggling
+each message. Trash uses each message's own account Trash folder. Successful
+messages are deselected; failed ones stay selected with an error notice.
+Calendar events are not included in bulk mail selection.
+
+INSTALL
+Extensions > gear menu > Install Add-on From File > inbox-calendar-1.5.0.xpi.
+Close and reopen the Inbox Calendar tab after updating. No new permissions.
+
+24 automated tests and browser checks passed using synthetic mail/events.
+Live Thunderbird message opening and calendar editor integration remain
+unverified in this environment.
+
+
+Inbox Calendar 1.4.0
+
+CALENDAR SHUTTLE
+Choose calendars opens an Available / Selected shuttle, independent of the
+mail folder shuttle. Add or Remove calendars, then Apply selection.
+Selections persist, including an empty selection. Cancel discards changes.
+Read-only calendars are labeled and may be shown. Disabled calendars are
+omitted. Enabled calendars hidden in Thunderbird can still be selected here;
+your selection does not change Thunderbird's calendar visibility settings.
+On first use, the initial selection follows Thunderbird's visible calendars.
+
+APPOINTMENT ACTIONS
+Right-click a day (or use Shift+F10 on its date button):
+- New appointment
+- New all-day appointment
+- Choose calendars
+
+Right-click a calendar event:
+- View details
+- Edit appointment
+- Duplicate appointment
+- Create a new timed or all-day appointment on that day
+- Choose calendars
+
+Right-click mail > Create appointment from mail opens a draft using its
+subject and sender/date/folder reference. No attendees are automatically added.
+
+These actions open Thunderbird's native editor. You control Save, Save and
+Send, or Cancel there. The add-on does not directly save, send or delete
+calendar items. Native recurring-event edit prompts remain available.
+Duplicate copies a single occurrence's title, dates, location and description
+into a new draft, without attendees or recurrence rules.
+
+New appointments prefer a selected writable calendar, then another enabled
+writable calendar. Read-only calendars cannot be edited, but an event can be
+duplicated into a writable calendar. The native editor's calendar selector
+lets you change the destination before saving. If the editor is not ready,
+open Thunderbird's Calendar once and try again.
+
+HIDE PAST EVENTS
+The saved Hide past events checkbox hides appointments whose end time has
+passed. Ongoing appointments and today's all-day events remain visible.
+This filter applies to calendar events, not mail, in both grid and day details.
+
+INSTALL
+Extensions > gear menu > Install Add-on From File > inbox-calendar-1.4.0.xpi.
+Close the existing Inbox Calendar tab and open it again after updating.
+No new standard permissions are added; calendar integration uses the same
+Experiment/full-access permission as before.
+
+VALIDATION
+22 automated tests passed, plus browser checks for calendar shuttle choices,
+appointment menu routing, recurrence, read-only handling, and past-event
+filtering/persistence. Native editor and live calendar integration remain
+unverified in this environment; browser checks use synthetic events.
+
+
+Inbox Calendar 1.3.0
+
+MAIL SOURCE SHUTTLE
+Choose inboxes & folders opens a dual-list shuttle. Select folders on the
+left and click Add, or select folders on the right and click Remove.
+Use all inboxes selects inboxes across accounts. Find an available folder
+filters the left list. Apply selection saves the choice and starts scanning.
+Cancel, Escape and clicking outside discard unapplied changes.
+
+Several inboxes/folders can be scanned together, still newest-first. The
+previous dropdown selection migrates automatically. An empty selection is
+allowed for viewing calendar events without mail. Selections persist after
+Refresh or reopening the tab.
+
+CALENDAR EVENTS
+Calendar events are shown by default alongside mail. These come from
+Thunderbird's enabled calendars that are visible in its main calendar.
+Calendar events can be hidden using the checkbox beside Unread mail only.
+Events use their calendar colors; messages retain their account colors.
+Click an event to see its time, calendar, location and description.
+The view is read-only: no events are created, edited or deleted.
+
+Recurring occurrences, all-day events and events spanning several days are
+supported. All-day end dates are exclusive. Search matches event title,
+calendar, location and description in addition to mail sender/subject.
+Unread mail only filters mail and leaves events visible.
+
+Only the visible date range is queried. Calendar events load independently
+of scanning and are refreshed on date navigation, Refresh, returning to the
+tab, or every minute while visible. The add-on does not force a calendar
+server synchronization; Thunderbird manages synchronization normally.
+A failed calendar produces a visible notice while other results stay usable.
+
+INSTALL
+In Thunderbird > Add-ons and Themes > Extensions > gear menu > Install
+Add-on From File, select inbox-calendar-1.3.0.xpi. Close the existing Inbox
+Calendar tab and open it again after the update.
+
+PRIVACY AND PERMISSIONS
+Calendar reads use a small Experiment bridge under the same full-access
+Thunderbird permission already used by account colors and scan ordering.
+No new standard permissions or external service are added. Event data stays
+in memory; only source selections and view preferences are saved.
+
+VALIDATION
+19 automated tests passed, plus browser checks with synthetic mail/events
+for the shuttle, saved selections, calendar event details and date spans,
+filters, navigation, narrow/dark layout and isolated calendar errors.
+Native Thunderbird calendar integration has not been verified against a
+live user calendar in this environment.
+
+
+Inbox Calendar 1.2.2
+
+The MAIN calendar header now combines the Inbox Calendar title, Today and
+previous/next navigation, current period, Month/Week controls, and Refresh
+into one row on desktop. The tagline and separate navigation row have been
+removed to save vertical space. Controls wrap on smaller windows.
+
+The compact day-details header and click-outside dismissal from 1.2.1 remain.
+No permissions were added.
+
+Install inbox-calendar-1.2.2.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File. Close the existing Inbox
+Calendar tab and open it again after updating.
+
+Browser checks use synthetic messages. Live Thunderbird integration has not
+been verified in this environment.
+
+
+Inbox Calendar 1.2.1
+
+- The day-details window closes when you click outside it.
+- Its title, Previous day / Today / Next day controls, and close button now
+  share one compact header. Previous/next use labeled arrow buttons.
+- Clicking inside the window or dragging from inside to outside keeps it open.
+- The compact header adapts to narrow windows.
+
+Install inbox-calendar-1.2.1.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File, then reopen the calendar.
+This updates the same add-on. No permissions were added.
+
+Verified with synthetic mail in browser checks, including outside dismissal,
+inside clicks, drag behavior, desktop/narrow layout, navigation, and existing
+calendar, scan, and right-click menu behavior. Live Thunderbird integration
+has not been verified in this environment.
+
+
+Inbox Calendar 1.2.0
+
+Install inbox-calendar-1.2.0.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File. Reopen the calendar tab.
+This updates the existing extension and preserves its saved preferences.
+
+NEWEST-FIRST SCANNING
+Scans now prioritize newest mail across all selected inboxes, including mail
+on later message pages. First, lightweight message summaries are indexed.
+Then Thunderbird's stored received dates determine the scan order, newest
+to oldest, falling back to the sender's date when a received date is absent.
+The detailed header scan still determines the date shown in the calendar.
+Four header reads can run at once, so individual results may finish in a
+different order within that small group. Results still populate progressively.
+
+If stored received dates cannot be read, a visible notice explains the
+fallback to newest sender dates first. The preparation stage reports its
+indexed message count. Pause, Resume and Stop also work during preparation.
+The new read-only index bridge uses the same Experiment permission as 1.1.
+
+DAY DETAIL NAVIGATION
+The expanded day view now has Previous day, Today and Next day buttons.
+They work across month/year boundaries, retain the current filters and
+update the underlying calendar to the selected day. Empty days show a
+message count of zero. Counts update as scanning continues.
+
+VERIFICATION
+14 automated tests pass, including cross-account/page scan order and the
+read-only stored-date bridge. Browser tests with synthetic mail also cover
+detail navigation across leap day/month boundaries, empty days, account
+colors, progressive scanning, pause/resume, and right-click actions.
+Live Thunderbird integration has not been verified in this environment.
+
+
+Inbox Calendar 1.1.0
+
+Install inbox-calendar-1.1.0.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File. It updates the existing
+Inbox Calendar extension (same add-on ID). Reopen its calendar tab afterward.
+
+NEW
+- Message borders and background tints follow Thunderbird account colors.
+  The account legend identifies each color. Use Refresh mail after changing
+  colors in Thunderbird's Account Settings.
+- Messages appear progressively while headers are scanned. You can navigate,
+  search, open messages and use their menus before the scan completes.
+- Pause scan / Resume scan temporarily suspends further reads. A few already
+  running reads may finish. Stop scan keeps the partial results. Refresh mail
+  starts over. Switching folders cancels the previous scan.
+- Right-click a message (or use Shift+F10): open in tab/window, reply, reply all,
+  forward, mark read/unread, star/unstar, archive, move to Trash. Menus also work
+  inside the full-day list. Arrow keys, Home/End and Escape control the menu.
+  Reply/forward opens a compose window and never sends automatically.
+  Move to Trash uses the same account's Trash folder and never permanently
+  deletes messages. It is unavailable if no Trash folder exists or the message
+  is already in Trash. Archive follows Thunderbird's archive settings.
+
+PERMISSION CHANGE
+Reading Thunderbird's existing account colors requires a small Experiment API,
+since the standard accounts API does not expose those colors. Thunderbird
+therefore displays its broad 'full, unrestricted access to Thunderbird, and
+your computer' permission prompt. The included bridge is read-only: it returns
+only account IDs and configured colors. Mail actions use standard mail APIs.
+The source is included in the inbox-calendar folder and prepared GitHub repo.
+
+The extension also requests compose, messagesUpdate and messagesMove for the
+new actions, in addition to the original account/message read and storage
+permissions. No send permission, cloud service or analytics is added.
+
+Tests use synthetic mail, mocked Thunderbird APIs and mocked native color
+storage. The native bridge and live mailbox actions still need verification
+in Thunderbird. If account colors cannot be read, a visible notice explains
+the blue fallback. The initial scan may take time on large mailboxes.

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "Inbox Calendar",
+  "version": "1.5.0",
+  "description": "Browse selected mail folders and Thunderbird calendar events together in month or week views.",
+  "browser_specific_settings": {"gecko": {"id": "inbox-calendar@local.raphael", "strict_min_version": "140.0"}},
+  "permissions": ["accountsRead", "messagesRead", "messagesUpdate", "messagesMove", "compose", "storage"],
+  "experiment_apis": {
+    "calendarEvents": {
+      "schema": "experiments/calendar-events/schema.json",
+      "parent": {"scopes": ["addon_parent"], "paths": [["calendarEvents"]], "script": "experiments/calendar-events/api.js"}
+    },
+    "messageScanOrder": {
+      "schema": "experiments/scan-order/schema.json",
+      "parent": {"scopes": ["addon_parent"], "paths": [["messageScanOrder"]], "script": "experiments/scan-order/api.js"}
+    },
+    "accountColors": {
+      "schema": "experiments/account-colors/schema.json",
+      "parent": {"scopes": ["addon_parent"], "paths": [["accountColors"]], "script": "experiments/account-colors/api.js"}
+    }
+  },
+  "background": {"scripts": ["background.js"]},
+  "browser_action": {"default_title": "Inbox Calendar", "default_icon": "icon.svg"},
+  "icons": {"64": "icon.svg"}
+}

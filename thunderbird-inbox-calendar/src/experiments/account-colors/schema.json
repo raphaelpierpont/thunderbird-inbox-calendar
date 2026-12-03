@@ -1,0 +1,15 @@
+[
+  {
+    "namespace": "accountColors",
+    "functions": [{
+      "name": "getAll",
+      "type": "function",
+      "async": true,
+      "description": "Read configured account colors. Does not change Thunderbird settings.",
+      "parameters": [],
+      "returns": {"type": "array", "items": {"type": "object", "properties": {
+        "accountId": {"type": "string"}, "color": {"type": "string"}
+      }}}
+    }]
+  }
+]

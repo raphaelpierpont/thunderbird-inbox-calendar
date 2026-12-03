@@ -1,0 +1,16 @@
+Inbox Calendar 1.2.2
+
+The MAIN calendar header now combines the Inbox Calendar title, Today and
+previous/next navigation, current period, Month/Week controls, and Refresh
+into one row on desktop. The tagline and separate navigation row have been
+removed to save vertical space. Controls wrap on smaller windows.
+
+The compact day-details header and click-outside dismissal from 1.2.1 remain.
+No permissions were added.
+
+Install inbox-calendar-1.2.2.xpi through Thunderbird > Add-ons and Themes >
+Extensions > gear menu > Install Add-on From File. Close the existing Inbox
+Calendar tab and open it again after updating.
+
+Browser checks use synthetic messages. Live Thunderbird integration has not
+been verified in this environment.

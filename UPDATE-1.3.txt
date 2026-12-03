@@ -1,0 +1,50 @@
+Inbox Calendar 1.3.0
+
+MAIL SOURCE SHUTTLE
+Choose inboxes & folders opens a dual-list shuttle. Select folders on the
+left and click Add, or select folders on the right and click Remove.
+Use all inboxes selects inboxes across accounts. Find an available folder
+filters the left list. Apply selection saves the choice and starts scanning.
+Cancel, Escape and clicking outside discard unapplied changes.
+
+Several inboxes/folders can be scanned together, still newest-first. The
+previous dropdown selection migrates automatically. An empty selection is
+allowed for viewing calendar events without mail. Selections persist after
+Refresh or reopening the tab.
+
+CALENDAR EVENTS
+Calendar events are shown by default alongside mail. These come from
+Thunderbird's enabled calendars that are visible in its main calendar.
+Calendar events can be hidden using the checkbox beside Unread mail only.
+Events use their calendar colors; messages retain their account colors.
+Click an event to see its time, calendar, location and description.
+The view is read-only: no events are created, edited or deleted.
+
+Recurring occurrences, all-day events and events spanning several days are
+supported. All-day end dates are exclusive. Search matches event title,
+calendar, location and description in addition to mail sender/subject.
+Unread mail only filters mail and leaves events visible.
+
+Only the visible date range is queried. Calendar events load independently
+of scanning and are refreshed on date navigation, Refresh, returning to the
+tab, or every minute while visible. The add-on does not force a calendar
+server synchronization; Thunderbird manages synchronization normally.
+A failed calendar produces a visible notice while other results stay usable.
+
+INSTALL
+In Thunderbird > Add-ons and Themes > Extensions > gear menu > Install
+Add-on From File, select inbox-calendar-1.3.0.xpi. Close the existing Inbox
+Calendar tab and open it again after the update.
+
+PRIVACY AND PERMISSIONS
+Calendar reads use a small Experiment bridge under the same full-access
+Thunderbird permission already used by account colors and scan ordering.
+No new standard permissions or external service are added. Event data stays
+in memory; only source selections and view preferences are saved.
+
+VALIDATION
+19 automated tests passed, plus browser checks with synthetic mail/events
+for the shuttle, saved selections, calendar event details and date spans,
+filters, navigation, narrow/dark layout and isolated calendar errors.
+Native Thunderbird calendar integration has not been verified against a
+live user calendar in this environment.

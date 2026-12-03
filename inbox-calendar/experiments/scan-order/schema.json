@@ -1,0 +1,8 @@
+[{"namespace":"messageScanOrder","functions":[{
+  "name":"getDates","type":"function","async":true,
+  "description":"Read stored received timestamps from Thunderbird's message index without fetching message bodies.",
+  "parameters":[{"name":"messageIds","type":"array","items":{"type":"integer"}}],
+  "returns":{"type":"array","items":{"type":"object","properties":{
+    "messageId":{"type":"integer"},"date":{"type":"number"}
+  }}}
+}]}]

@@ -1,0 +1,55 @@
+Inbox Calendar 1.4.0
+
+CALENDAR SHUTTLE
+Choose calendars opens an Available / Selected shuttle, independent of the
+mail folder shuttle. Add or Remove calendars, then Apply selection.
+Selections persist, including an empty selection. Cancel discards changes.
+Read-only calendars are labeled and may be shown. Disabled calendars are
+omitted. Enabled calendars hidden in Thunderbird can still be selected here;
+your selection does not change Thunderbird's calendar visibility settings.
+On first use, the initial selection follows Thunderbird's visible calendars.
+
+APPOINTMENT ACTIONS
+Right-click a day (or use Shift+F10 on its date button):
+- New appointment
+- New all-day appointment
+- Choose calendars
+
+Right-click a calendar event:
+- View details
+- Edit appointment
+- Duplicate appointment
+- Create a new timed or all-day appointment on that day
+- Choose calendars
+
+Right-click mail > Create appointment from mail opens a draft using its
+subject and sender/date/folder reference. No attendees are automatically added.
+
+These actions open Thunderbird's native editor. You control Save, Save and
+Send, or Cancel there. The add-on does not directly save, send or delete
+calendar items. Native recurring-event edit prompts remain available.
+Duplicate copies a single occurrence's title, dates, location and description
+into a new draft, without attendees or recurrence rules.
+
+New appointments prefer a selected writable calendar, then another enabled
+writable calendar. Read-only calendars cannot be edited, but an event can be
+duplicated into a writable calendar. The native editor's calendar selector
+lets you change the destination before saving. If the editor is not ready,
+open Thunderbird's Calendar once and try again.
+
+HIDE PAST EVENTS
+The saved Hide past events checkbox hides appointments whose end time has
+passed. Ongoing appointments and today's all-day events remain visible.
+This filter applies to calendar events, not mail, in both grid and day details.
+
+INSTALL
+Extensions > gear menu > Install Add-on From File > inbox-calendar-1.4.0.xpi.
+Close the existing Inbox Calendar tab and open it again after updating.
+No new standard permissions are added; calendar integration uses the same
+Experiment/full-access permission as before.
+
+VALIDATION
+22 automated tests passed, plus browser checks for calendar shuttle choices,
+appointment menu routing, recurrence, read-only handling, and past-event
+filtering/persistence. Native editor and live calendar integration remain
+unverified in this environment; browser checks use synthetic events.

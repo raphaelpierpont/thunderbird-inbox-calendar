@@ -1,0 +1,18 @@
+[{"namespace":"calendarEvents","types":[
+  {"id":"CalendarInfo","type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"color":{"type":"string"},"visible":{"type":"boolean"},"writable":{"type":"boolean"}}},
+  {"id":"EventInfo","type":"object","properties":{
+    "id":{"type":"string"},"itemId":{"type":"string"},"recurrenceId":{"type":"string"},"calendarId":{"type":"string"},"calendarName":{"type":"string"},"color":{"type":"string"},"writable":{"type":"boolean"},
+    "title":{"type":"string"},"start":{"type":"number"},"end":{"type":"number"},"allDay":{"type":"boolean"},"startDay":{"type":"string"},"endDay":{"type":"string"},"location":{"type":"string"},"description":{"type":"string"},"status":{"type":"string"}
+  }}
+],"functions":[
+  {"name":"listCalendars","type":"function","async":true,"parameters":[],"returns":{"type":"array","items":{"$ref":"CalendarInfo"}}},
+  {"name":"getEvents","type":"function","async":true,"description":"Read event occurrences from the selected enabled calendars; omitted IDs use Thunderbird's visible calendars.",
+    "parameters":[{"name":"start","type":"number"},{"name":"end","type":"number"},{"name":"calendarIds","type":"array","items":{"type":"string"},"optional":true}],
+    "returns":{"type":"object","properties":{"calendars":{"type":"array","items":{"$ref":"CalendarInfo"}},"warnings":{"type":"array","items":{"type":"string"}},"events":{"type":"array","items":{"$ref":"EventInfo"}}}}},
+  {"name":"openEditor","type":"function","async":true,"description":"Open Thunderbird's editor. Changes are saved or sent only by the user in that editor.",
+    "parameters":[{"name":"options","type":"object","properties":{
+      "action":{"type":"string","enum":["new","edit","duplicate"]},"calendarId":{"type":"string"},"targetCalendarId":{"type":"string","optional":true},
+      "start":{"type":"number","optional":true},"end":{"type":"number","optional":true},"allDay":{"type":"boolean","optional":true},"title":{"type":"string","optional":true},"description":{"type":"string","optional":true},
+      "itemId":{"type":"string","optional":true},"recurrenceId":{"type":"string","optional":true}
+    }}],"returns":{"type":"boolean"}}
+]}]
